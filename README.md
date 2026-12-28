@@ -20,70 +20,37 @@ Welcome to **HireLens**! A beautifully designed, simple, and clean Streamlit app
 
 ---
 
-## 🚀 Getting Started
+## Deploy a demo on Streamlit Community Cloud
 
-Follow these instructions to get a copy of the project up and running on your local machine.
+[Create a Streamlit app](https://share.streamlit.io/deploy?repository=sanchitishere%2FAI_Driven_Smart_Hiring_Platform_with_Candidate_Matching_Copilot&branch=main&mainModule=main.py)
 
-### Prerequisites
+1. Sign in with GitHub and select `sanchitishere/AI_Driven_Smart_Hiring_Platform_with_Candidate_Matching_Copilot`, branch `main`, entry point `main.py`.
+2. In Advanced settings select Python 3.12. Paste the contents of [.streamlit/secrets.toml.example](.streamlit/secrets.toml.example) into **Secrets**.
+3. Set different random passwords for the two roles. Add a [Groq API key](https://console.groq.com/keys) from your free account. Keep keys and passwords out of Git. Check [Groq limits](https://console.groq.com/docs/rate-limits) before sharing the demo.
+4. Deploy and open the assigned URL. Sign in as `admin` with the admin password or `Riya Sharma` with the candidate password. Try Company FAQ with a fictional question to verify Groq. An empty password disables that role.
 
-- **Python 3.8** or higher
-- **Streamlit**
+Use fictional data only. Anyone with the shared candidate password can enter any candidate name. Session data resets when the session ends. Groq receives prompts and relevant inputs, including text extracted from resumes. This is a demo with no individual identity verification.
 
-### 📦 Installation
+## Run locally
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/sanchitishere/HireLens.git
-   cd HireLens
-   ```
+Use Python 3.12 and a virtual environment.
 
-2. **Create a virtual environment (Recommended)**
-   ```bash
-   python -m venv venv
-   # On Windows:
-   venv\Scripts\activate
-   # On macOS/Linux:
-   source venv/bin/activate
-   ```
-
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
----
-
-## ⚙️ Configuration (Google API)
-
-This application uses Google APIs. You must provide a `credentials.json` file in the root directory to make it work!
-
-1. Head over to the [Google Cloud Console](https://console.cloud.google.com/).
-2. Create a new project or select an existing one.
-3. Enable the relevant APIs for your project.
-4. Navigate to **APIs & Services > Credentials** and create an **OAuth client ID** (Application type: *Desktop App*).
-5. Download the JSON file, rename it to `credentials.json`, and place it in the root folder of this project.
-
-> 💡 *Note: On your first run, a browser window will automatically open to authenticate your Google account, and a `token.json` file will be generated to save your session.*
-
----
-
-## 💻 Usage
-
-Ready to go? Run the Streamlit app:
 ```bash
-streamlit run main.py
+git clone https://github.com/sanchitishere/AI_Driven_Smart_Hiring_Platform_with_Candidate_Matching_Copilot.git
+cd AI_Driven_Smart_Hiring_Platform_with_Candidate_Matching_Copilot
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 ```
 
-### 🔑 Demo Credentials
-For testing purposes, the application accepts the following default credentials (unless overridden via Streamlit secrets):
+Edit the ignored secrets file before starting. Set both passwords. For local inference set `AI_PROVIDER = "ollama"`, start Ollama and run `ollama pull llama3.2`. For Groq use the cloud settings above. Environment variables override matching secrets. Omitting AI_PROVIDER selects Groq when a key exists and Ollama otherwise. Provider errors never switch providers.
 
-| Role | Username | Password |
-| :--- | :--- | :--- |
-| **Admin / HR** | `admin` | `admin123` |
-| **Candidate** | `candidate` | `candidate123` |
+```bash
+streamlit run main.py
+python -m unittest discover -s tests
+```
 
----
+## Optional local Gmail and Calendar access
 
-<div align="center">
-  <i>Built with ❤️ using Streamlit</i>
-</div>
+Enable Gmail and Google Calendar APIs in Google Cloud. Create a Desktop OAuth client and place its downloaded file at `credentials.json` in the project root. On first use, authorize in the local browser. Keep both that file and the generated `token.json` private. This desktop OAuth flow requires a local browser and is unsuitable for Community Cloud.
