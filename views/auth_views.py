@@ -1,3 +1,4 @@
+from utils.config import setting
 import streamlit as st
 from utils.auth import do_login
 
@@ -21,13 +22,14 @@ def page_login():
             st.markdown("<br>", unsafe_allow_html=True)
             if st.button("Sign In", type="primary", use_container_width=True):
                 if username.strip() and password.strip():
-                    # Retrieve passwords from st.secrets if available, otherwise use demo defaults
-                    admin_pw = st.secrets.get("admin_password", "admin123")
-                    candidate_pw = st.secrets.get("candidate_password", "candidate123")
+                    admin_pw = setting("admin_password")
+                    candidate_pw = setting("candidate_password")
                     
-                    if username.strip().lower() == "admin" and password == admin_pw:
+                    if not admin_pw and not candidate_pw:
+                        st.error("Set login passwords in Streamlit secrets before signing in.")
+                    elif username.strip().lower() == "admin" and admin_pw and password == admin_pw:
                         do_login("HR", "Admin")
-                    elif password == candidate_pw:
+                    elif username.strip().lower() != "admin" and candidate_pw and password == candidate_pw:
                         do_login("Candidate", username.strip())
                     else:
                         st.error("Invalid credentials.")

@@ -299,7 +299,7 @@ def page_jd_generator():
                 f"Write a professional job description.\nTitle: {title}\nDept: {dept}\nLevel: {level}\nLoc: {location}\nSkills: {skills_str}\n"
                 "Format in Markdown with ### headers: 'About the Role', 'What You'll Do', 'Must-Have Skills', 'Nice to Have'."
             )
-            with st.spinner("Drafting with Llama 3.2..."):
+            with st.spinner("Drafting job description..."):
                 jd_text, err = call_llama([{"role": "user", "content": prompt}], temperature=0.5)
             if err: st.error(err)
             else: st.session_state["jd_text"] = jd_text

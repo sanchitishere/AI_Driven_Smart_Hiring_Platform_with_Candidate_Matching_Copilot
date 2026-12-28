@@ -1,3 +1,4 @@
+from utils.config import provider
 import streamlit as st
 from utils.data_state import init_session_state
 from utils.auth import do_logout, navigate_to
@@ -34,6 +35,8 @@ init_session_state()
 # ============================================================================
 if st.session_state.get("logged_in", False):
     st.sidebar.title("🧭 HireLens")
+    if provider() == "groq":
+        st.sidebar.info("AI requests send prompts and relevant data to Groq. Use fictional demo data only.")
     st.sidebar.caption(f"Welcome, {st.session_state.get('username', '')} ({st.session_state.get('user_role', '')})")
     st.sidebar.divider()
 
