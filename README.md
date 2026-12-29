@@ -1,39 +1,49 @@
-<div align="center">
-  <h1>🧭 HireLens</h1>
-  <p><strong>Intelligent Talent & Recruitment Platform</strong></p>
+# 🧭 HireLens
 
-  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-  [![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-  [![Python 3.8+](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
-</div>
+**[Open the live app](https://sanchitishere-ai-driven-smart-hiring-platform-with--main-lg6w3t.streamlit.app/)** · [Deploy your own copy](#deploy-on-streamlit-community-cloud) · [Run locally](#run-locally) · [MIT license](LICENSE)
 
-<hr>
+HireLens is a Streamlit app for exploring a hiring workflow from job description to interview. Recruiters can compare resumes against a role, track candidates through the pipeline, and generate interview questions. Candidates can check their application status and practice an interview.
 
-Welcome to **HireLens**! A beautifully designed, simple, and clean Streamlit application that streamlines your recruitment tracking and talent management.
+The hosted demo requires a password from the app owner. To explore independently, run your own copy with the included sample data.
 
-## ✨ Features
+## Explore the app
 
-- **📊 Interactive Dashboard:** Track recruitment metrics with beautiful visualizations.
-- **☁️ Google API Integration:** Seamless connectivity for data management.
-- **🧑‍💼 Talent & Candidate Views:** Dedicated interfaces for both HR managers and candidates.
-- **🔒 Secure Authentication:** Role-based login and access control.
+| Workspace | What you can do |
+| --- | --- |
+| Recruitment | Draft and analyze job descriptions, screen resumes, compare candidate rankings, and track open roles. |
+| Interviews and outreach | Generate questions by role, difficulty, and category. Draft outreach and plan interviews. |
+| Talent management | Review skill gaps, engagement, attrition, and onboarding progress. |
+| Candidate portal | View a sample application, practice an AI interview, and ask questions about company policies. |
 
----
+**Try the interview generator.** Sign in as `admin`, open **Interview Questions**, select **Data Scientist**, **Medium**, and **Technical**, then click **Generate Questions**. This checks the AI connection without uploading a resume.
 
-## Deploy a demo on Streamlit Community Cloud
+> [!IMPORTANT]
+> Use fictional data only. The candidate portal uses a shared password, so anyone with that password can enter another candidate’s name. Session changes reset when the session ends. When you use Groq, prompts can include resume text and records from the current session. Review AI output before relying on it.
 
-[Create a Streamlit app](https://share.streamlit.io/deploy?repository=sanchitishere%2FAI_Driven_Smart_Hiring_Platform_with_Candidate_Matching_Copilot&branch=main&mainModule=main.py)
+## Deploy on Streamlit Community Cloud
 
-1. Sign in with GitHub and select `sanchitishere/AI_Driven_Smart_Hiring_Platform_with_Candidate_Matching_Copilot`, branch `main`, entry point `main.py`.
-2. In Advanced settings select Python 3.12. Paste the contents of [.streamlit/secrets.toml.example](.streamlit/secrets.toml.example) into **Secrets**.
-3. Set different random passwords for the two roles. Add a [Groq API key](https://console.groq.com/keys) from your free account. Keep keys and passwords out of Git. Check [Groq limits](https://console.groq.com/docs/rate-limits) before sharing the demo.
-4. Deploy and open the assigned URL. Sign in as `admin` with the admin password or `Riya Sharma` with the candidate password. Try Company FAQ with a fictional question to verify Groq. An empty password disables that role.
+1. Fork this repository and sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub.
+2. Create an app from your fork. Select the `main` branch, `main.py` as the entry point, and Python 3.12 in **Advanced settings**.
+3. Copy the [secrets template](.streamlit/secrets.toml.example) into **Secrets**. Fill in the passwords and a [Groq API key](https://console.groq.com/keys). Keep each setting on its own line at the top level of the TOML file.
+4. Click **Deploy**. Open the assigned URL and try the interview generator above.
 
-Use fictional data only. Anyone with the shared candidate password can enter any candidate name. Session data resets when the session ends. Groq receives prompts and relevant inputs, including text extracted from resumes. This is a demo with no individual identity verification.
+| Setting | Value |
+| --- | --- |
+| `admin_password` | A unique password for the username `admin`. |
+| `candidate_password` | A separate password for sample candidates such as `Riya Sharma`. Leave blank to disable candidate access. |
+| `AI_PROVIDER` | `"groq"` for the hosted app. |
+| `GROQ_API_KEY` | Your private API key. Keep it out of Git and screenshots. |
+| `GROQ_MODEL` | Set explicitly to `"openai/gpt-oss-20b"`, the model tested on the live demo. |
+
+### Troubleshooting
+
+- **Sign-in fails** — Check the matching password in **App settings → Secrets**. A blank or missing password disables that role.
+- **The hosted app reports an Ollama error** — Set `AI_PROVIDER = "groq"` and check that `GROQ_API_KEY` is present. Save the settings and reboot the app.
+- **Groq requests fail** — Check that `GROQ_MODEL` is set explicitly. Older configurations and the code fallback use a [retired model](https://console.groq.com/docs/deprecations). Check [Groq usage limits](https://console.groq.com/docs/rate-limits) if requests are throttled.
 
 ## Run locally
 
-Use Python 3.12 and a virtual environment.
+Use Python 3.12. In a macOS or Linux terminal, run the following commands.
 
 ```bash
 git clone https://github.com/sanchitishere/AI_Driven_Smart_Hiring_Platform_with_Candidate_Matching_Copilot.git
@@ -44,13 +54,20 @@ python -m pip install -r requirements.txt
 cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 ```
 
-Edit the ignored secrets file before starting. Set both passwords. For local inference set `AI_PROVIDER = "ollama"`, start Ollama and run `ollama pull llama3.2`. For Groq use the cloud settings above. Environment variables override matching secrets. Omitting AI_PROVIDER selects Groq when a key exists and Ollama otherwise. Provider errors never switch providers.
+Edit the ignored `.streamlit/secrets.toml` file. Set a password for each role you want to enable and choose one provider.
+
+- **Groq** — Use the settings in the table above.
+- **Ollama** — Install and start [Ollama](https://ollama.com/), run `ollama pull llama3.2`, and set `AI_PROVIDER = "ollama"`. You can leave the Groq key blank.
+
+Environment variables override matching secrets. If you omit `AI_PROVIDER`, HireLens selects Groq when a key is present and Ollama otherwise. It never switches providers after a failed request.
+
+Run the tests and launch the app.
 
 ```bash
-streamlit run main.py
 python -m unittest discover -s tests
+streamlit run main.py
 ```
 
-## Optional local Gmail and Calendar access
+### Optional Gmail and Google Calendar integration
 
-Enable Gmail and Google Calendar APIs in Google Cloud. Create a Desktop OAuth client and place its downloaded file at `credentials.json` in the project root. On first use, authorize in the local browser. Keep both that file and the generated `token.json` private. This desktop OAuth flow requires a local browser and is unsuitable for Community Cloud.
+For local use, enable the Gmail and Google Calendar APIs in Google Cloud. Create a Desktop OAuth client and save its downloaded credentials as `credentials.json` in the project root. Authorize access in your browser on first use. Keep that file and the generated `token.json` private. The desktop OAuth flow requires a local browser and is unsuitable for Community Cloud.
